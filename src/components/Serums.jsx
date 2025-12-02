@@ -1,7 +1,7 @@
 // src/pages/Serums.jsx
 import CollectionPage from "./CollectionPage";
 import { GET_SERUMS_PRODUCTS } from "../qraphql/queries";
-import serumsImage from "../assets/serum.jpg";
+import serumsImage from "../assets/serum.webp";
 
 export default function Serums() {
   return (

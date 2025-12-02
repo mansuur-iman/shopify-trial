@@ -36,6 +36,8 @@ export default function HighlightSection({ galleryImages, benefits }) {
           <img
             src={image.url}
             alt={image.altText || "Product image"}
+            height={400}
+            width={400}
             className="absolute inset-0 w-full h-full object-cover transition-transform duration-700"
             loading="lazy"
             decoding="async"

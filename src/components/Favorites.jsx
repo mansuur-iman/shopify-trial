@@ -2,7 +2,7 @@
 import { GET_ALL_FAVORITES } from "../qraphql/queries";
 import CollectionPage from "./CollectionPage.jsx";
 
-import favoriteImage from "../assets/fav.jpg";
+import favoriteImage from "../assets/favorites.webp";
 
 export default function Favorites() {
   return (

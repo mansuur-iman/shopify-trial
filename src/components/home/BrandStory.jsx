@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import image1 from "../../assets/fav.jpg";
-import image2 from "../../assets/favorite.jpg";
-import image3 from "../../assets/toners.jpg";
+import image1 from "../../assets/br1.webp";
+import image2 from "../../assets/br2.webp";
+import image3 from "../../assets/br3.webp";
 
 const slides = [
   {
@@ -51,6 +51,9 @@ export default function BrandStory() {
                 <div>
                   <img
                     src={slide.img}
+                    width={400}
+                    height={400}
+                    loading="lazy"
                     alt={slide.title}
                     className="w-full h-[450px] object-cover rounded-3xl"
                   />

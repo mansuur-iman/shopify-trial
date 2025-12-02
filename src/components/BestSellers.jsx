@@ -2,7 +2,7 @@
 import { GET_ALL_BESTSELLER } from "../qraphql/queries";
 import CollectionPage from "./CollectionPage.jsx";
 
-import bestsellerImage from "../assets/best.jpg";
+import bestsellerImage from "../assets/bestseller.webp";
 
 export default function Bestseller() {
   return (

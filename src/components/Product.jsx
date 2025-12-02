@@ -3,6 +3,7 @@ import React, { useState, useEffect, useMemo, useCallback } from "react";
 import { useParams } from "react-router"; // Use react-router-dom
 import { shopifyFetch } from "../shopify.js";
 import { GET_PRODUCT } from "../qraphql/queries";
+import SearchError from "./SearchError.jsx";
 
 // Components
 import Breadcrumb from "../components/product/Breadcrumb.jsx";
@@ -140,9 +141,7 @@ export default function Product() {
     );
   if (!product)
     return (
-      <p className="text-center py-20 font-medium">
-        No product found for handle: {id}
-      </p>
+     <SearchError/>
     );
 
   return (

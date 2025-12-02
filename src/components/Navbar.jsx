@@ -10,7 +10,7 @@ import MobileMenu from "./MobileMenu";
 import { shopifyFetch } from "../shopify";
 import { GET_ALL_COLLECTIONS } from "../qraphql/queries";
 
-export default function Navbar() {
+export default function Navbar({query, setQuery}) {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
   const [allCategories, setAllCategories] = useState({});
@@ -142,7 +142,7 @@ export default function Navbar() {
               setHoveredCategory={setHoveredCategory}
             />
 
-            <NavbarIcons />
+            <NavbarIcons query = {query} setQuery= {setQuery}/>
 
             <button
               onClick={() => setIsMenuOpen((o) => !o)}

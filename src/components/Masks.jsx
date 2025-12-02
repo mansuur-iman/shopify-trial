@@ -2,7 +2,7 @@
 
 import { GET_MASKS_PRODUCTS } from "../qraphql/queries"; // Assuming you define this query here
 import CollectionPage from "./CollectionPage";
-import masksImage from "../assets/favorite.jpg";
+import masksImage from "../assets/mask.webp";
 
 export default function Masks() {
   return (

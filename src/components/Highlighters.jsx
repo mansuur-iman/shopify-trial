@@ -2,7 +2,7 @@
 import { GET_HIGHLIGHTERS_PRODUCTS } from "../qraphql/queries";
 import CollectionPage from "./CollectionPage.jsx";
 
-import highlightersImage from "../assets/highlighters.jpg";
+import highlightersImage from "../assets/highlighters.webp";
 
 export default function Highlighters() {
   return (

@@ -1,7 +1,7 @@
 // src/pages/Mascaras.jsx
 import { GET_MASCARAS_PRODUCTS } from "../qraphql/queries";
 
-import mascaraImage from "../assets/mascara.jpg";
+import mascaraImage from "../assets/mascara.webp";
 import CollectionPage from "./CollectionPage.jsx";
 
 export default function Mascaras() {

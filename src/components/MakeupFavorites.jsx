@@ -2,7 +2,7 @@
 import { GET_MAKEUP_FAVORITES_PRODUCTS } from "../qraphql/queries";
 import CollectionPage from "./CollectionPage.jsx";
 
-import maskeupFavoritesImage from "../assets/m.fav.jpg";
+import maskeupFavoritesImage from "../assets/m.fav.webp";
 
 export default function MakeupFavorites() {
   return (

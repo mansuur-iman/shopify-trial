@@ -2,7 +2,7 @@
 import { GET_MAKEUP_BESTSELLERS_PRODUCTS } from "../qraphql/queries";
 import CollectionPage from "./CollectionPage.jsx";
 
-import makeupBestsellerImage from "../assets/m.best.jpg";
+import makeupBestsellerImage from "../assets/m.best.webp";
 
 export default function MakeupBestsellers() {
   return (

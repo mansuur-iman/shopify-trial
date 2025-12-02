@@ -21,6 +21,8 @@ export default function IngredientsSection({
             alt={image.altText || "Ingredients image"}
             className="absolute inset-0 w-full h-full object-cover"
             loading="lazy"
+            width={400}
+            height={400}
             decoding="async"
           />
         </div>

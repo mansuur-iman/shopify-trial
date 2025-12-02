@@ -1,37 +1,39 @@
 import { GET_ALL_PRODUCTS } from "../qraphql/queries";
-import { shopifyFetch } from "../shopify";
-import { Link } from "react-router";
 import { useState, useEffect, useMemo, useCallback } from "react";
-import { ChevronRight, Star } from "lucide-react";
-import shopImage from "../assets/shop.jpg";
+import { shopifyFetch } from "../shopify";
+import { Star } from "lucide-react";
+
+import shopImage from "../assets/shop.webp";
 
 import Breadcrumb from "./product/Breadcrumb.jsx";
+import ProductHero from "./shop/productHero.jsx";
+import ProductCard from "./shop/productCard.jsx";
 import ProductGrid from "./shop/productGrid.jsx";
 import EndSection from "./shop/EndSection.jsx";
-import ProductCard from "./shop/productCard.jsx";
-import ProductHero from "./shop/productHero.jsx";
 
-export default function ShopAll() {
+export default function Skincare() {
   const [products, setProducts] = useState([]);
-  const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    async function load() {
+    async function loadProducts() {
       try {
         const data = await shopifyFetch(GET_ALL_PRODUCTS);
-        const list = data.data?.products?.edges?.map((e) => e.node) || [];
-        setProducts(list);
-      } catch (err) {
-        setError(err.message);
+        const fetchedProducts =
+          data?.data?.products?.edges?.map((edge) => edge.node) || [];
+        setProducts(fetchedProducts);
+      } catch (e) {
+        console.error("Fetch Error:", e);
+        setError(e.message);
       } finally {
         setIsLoading(false);
       }
     }
-    load();
+    loadProducts();
   }, []);
 
-  // --- Memoized helpers ---
+  // --- Memoized Helpers ---
   const shortDesc = useMemo(
     () => [
       "Lightweight hydration with a silky finish.",
@@ -59,23 +61,23 @@ export default function ShopAll() {
 
   const getRating = useCallback(() => Math.floor(Math.random() * 3) + 3, []);
 
-  if (isLoading)
-    return <p className="text-center py-10 text-gray-500">Loading...</p>;
   if (error)
-    return (
-      <p className="text-center text-red-500 py-10 font-medium">{error}</p>
-    );
+    return <p className="p-8 text-center text-red-600 font-medium">{error}</p>;
+  if (isLoading)
+    return <p className="p-8 text-center text-gray-500">Loading...</p>;
+
+  const collectionTitle = "Shop All";
 
   return (
     <section className="w-full bg-white text-black font-[inter]">
       <div className="max-w-7xl mx-auto">
-        <Breadcrumb productTitle="Shop All" />
+        <Breadcrumb productTitle={collectionTitle} />
 
         <ProductHero
           imageUrl={shopImage}
-          imageAlt="Shop All Banner"
-          mainTitle="Shop All"
-          subHeadline="For skin that SHINES"
+          imageAlt="Shop all products banner"
+          mainTitle={collectionTitle}
+          subHeadline="Our best products for healthy, glowing skin."
         >
           <div className="grid grid-cols-2 gap-6">
             {products.slice(0, 2).map((product, i) => (
@@ -96,7 +98,7 @@ export default function ShopAll() {
         </ProductHero>
 
         <ProductGrid
-          products={products}
+          products={products.slice(2)}
           shortDesc={shortDesc}
           renderStars={renderStars}
           getRating={getRating}

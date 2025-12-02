@@ -23,6 +23,8 @@ export default function ProductImages({
           >
             <img
               src={edge.node.url}
+              width={500}
+              height={500}
               alt={`${product.title} Thumbnail ${index + 1}`}
               className="w-full h-full object-cover"
             />

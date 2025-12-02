@@ -3,7 +3,7 @@ import { useState, useEffect, useMemo, useCallback } from "react";
 import { shopifyFetch } from "../shopify";
 import { Star } from "lucide-react";
 
-import skincareImage from "../assets/shop.jpg";
+import skincareImage from "../assets/skincare.webp";
 
 import Breadcrumb from "./product/Breadcrumb.jsx";
 import ProductHero from "./shop/productHero.jsx";

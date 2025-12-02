@@ -3,7 +3,7 @@
 import { useState, useEffect, useMemo, useCallback } from "react";
 import { shopifyFetch } from "../shopify";
 import { Star } from "lucide-react";
-
+import SearchError from "./SearchError.jsx";
 // Components
 import Breadcrumb from "./product/Breadcrumb.jsx";
 import ProductHero from "./shop/productHero.jsx";
@@ -78,8 +78,8 @@ export default function CollectionPage({ query, bannerImage, fallbackTitle }) {
         Error: {error}
       </p>
     );
-  if (!products.length)
-    return <p className="text-center py-20 font-medium">No products found.</p>;
+  if (!products.length || products.length === 0)
+    return <SearchError/>;
 
   const collectionTitle = collection?.title || fallbackTitle;
 
@@ -98,18 +98,19 @@ export default function CollectionPage({ query, bannerImage, fallbackTitle }) {
         >
           <div className="grid grid-cols-2 gap-6">
             {products.slice(0, 2).map((product, i) => (
-              <ProductCard
-                key={product.id}
-                product={product}
-                rating={getRating()}
-                desc={shortDesc[i % shortDesc.length]}
-                renderStars={renderStars}
-                variant="hero"
-                price={
-                  product?.priceRange?.minVariantPrice?.amount ||
-                  product?.variants?.edges?.[0]?.node?.price?.amount
-                }
-              />
+            <ProductCard
+  key={product.id}
+  product={product}
+  rating={getRating()}
+  desc={shortDesc[i % shortDesc.length]}
+  renderStars={renderStars}
+  variant="hero"
+  price={
+    product?.priceRange?.minVariantPrice?.amount ??
+    product?.variants?.edges?.[0]?.node?.price?.amount
+  }
+/>
+
             ))}
           </div>
         </ProductHero>

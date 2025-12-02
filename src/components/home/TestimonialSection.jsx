@@ -1,13 +1,31 @@
 import React, { memo } from "react";
 import { Link } from "react-router";
+import { Star, ArrowRight } from "lucide-react";
 
 // Import images
-import image1 from "../../assets/mascara.jpg";
-import image2 from "../../assets/s.new.jpg";
-import image3 from "../../assets/highlighters.jpg";
+import image1 from "../../assets/ts1.webp";
+import image2 from "../../assets/ts2.webp";
+import image3 from "../../assets/ts3.webp";
+
 
 // Memoized testimonial card for performance
 const TestimonialCard = memo(({ testimonial, isCenter }) => {
+
+  const renderStars = 
+    (rating) =>
+      Array(5)
+        .fill(0)
+        .map((_, i) => (
+          <Star
+            key={i}
+            className={`w-4 h-4 inline ${
+              i < rating ? "text-yellow-500 fill-yellow-500" : "text-gray-400"
+            }`}
+          />
+        ))
+    
+  
+
   return (
     <div
       className={`
@@ -16,35 +34,41 @@ const TestimonialCard = memo(({ testimonial, isCenter }) => {
         ${isCenter ? "lg:mt-16" : ""}
       `}
     >
-      {/* Image with lazy loading */}
-      <div className="h-[520px] w-full overflow-hidden">
+      {/* Image */}
+      <div className="h-[400px] w-full overflow-hidden">
         <img
           src={testimonial.image}
           alt={testimonial.productText}
           loading="lazy"
+          width={400}
+          height={400}
           className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-105 will-change-transform"
         />
       </div>
 
       {/* Gradient overlay */}
-      <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/25 to-transparent pointer-events-none"></div>
+      <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/25 to-transparent pointer-events-none"></div>
 
-      {/* Text overlay */}
       <div className="absolute bottom-6 left-6 right-6 text-white pointer-events-none">
-        <p className="text-sm mb-1">★★★★★</p>
+        <div className="flex mb-1">
+          {renderStars(testimonial.rating)}
+        </div>
+
         <p className="text-xl font-semibold leading-snug mb-4">
           “{testimonial.quote}”
         </p>
+
         <Link
           to={testimonial.link}
           className="inline-flex items-center gap-1 text-sm font-medium underline underline-offset-4 hover:opacity-75 pointer-events-auto"
         >
-          {testimonial.productText} →
+          {testimonial.productText} <ArrowRight size={16} />
         </Link>
       </div>
     </div>
   );
 });
+
 
 const testimonials = [
   {
@@ -53,6 +77,7 @@ const testimonials = [
     quote: "My skin feels deeply hydrated and calm every morning.",
     productText: "Shop Overnight Hydration Mask",
     link: "/product/overnight-hydration-sleeping-mask",
+    rating: 4,
   },
   {
     id: 2,
@@ -60,6 +85,7 @@ const testimonials = [
     quote: "The gentle detox glow I didn’t know I needed.",
     productText: "Shop Charcoal Purity Mask",
     link: "/product/charcoal-purity-mask",
+    rating: 5,
   },
   {
     id: 3,
@@ -67,6 +93,7 @@ const testimonials = [
     quote: "Smooth, refreshing, and leaves my skin feeling new.",
     productText: "Shop Green Tea Detox Mask",
     link: "/product/green-tea-detox-mask",
+    rating: 3,
   },
 ];
 
@@ -78,7 +105,7 @@ export default function TestimonialSection() {
           <TestimonialCard
             key={item.id}
             testimonial={item}
-            isCenter={index === 1} // center card offset for large screens
+            isCenter={index === 1} 
           />
         ))}
       </div>

@@ -32,6 +32,8 @@ export default function GalleryGrid({ galleryImages }) {
               loading="lazy" // Lazy load for faster page load
               src={image.url}
               alt={image.altText || `Gallery image ${index + 1}`}
+              width={400}
+              height={400}
               className="w-full h-full object-cover transform transition-transform duration-500 will-change-transform group-hover:scale-110"
               decoding="async" // Async decoding for performance
             />

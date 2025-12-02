@@ -25,12 +25,18 @@ import Lipsticks from "./components/Lipstick.jsx";
 import MakeupBestsellers from "./components/MakeupBestsellers.jsx";
 import MakeupFavorites from "./components/MakeupFavorites.jsx";
 import MakeupNewArrivals from "./components/MakeupNewArrivals.jsx";
+import { useState } from "react";
+import Search from "./components/Search.jsx";
+import Signup from "./components/Signup.jsx";
+import Signin from "./components/Signin.jsx";
+import CartPage from "./components/Cart.jsx";
 
 export default function App() {
+  const[query, setQuery] = useState("")
   const router = createBrowserRouter([
     {
       path: "/",
-      element: <Layout />,
+      element: <Layout query = {query} setQuery = {setQuery}/>,
       errorElement: <ErrorPage />,
       children: [
         { index: true, element: <Home /> },
@@ -119,8 +125,28 @@ export default function App() {
           path: "product/:id",
           element: <Product />,
         },
+        {
+          path: "search",
+          element: <Search query = {query}/>
+        },
+          {
+          path: "signup",
+          element: <Signup/>
+        },
+           {
+          path: "signin",
+          element: <Signin/>
+        },
+         {
+          path: "profile",
+          element: <Profile/>
+        },
+         {
+          path: "cart",
+          element: <CartPage/>
+        }
       ],
     },
   ]);
-  return <RouterProvider router={router} />;
+  return( <RouterProvider router={router} />);
 }

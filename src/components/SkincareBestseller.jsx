@@ -1,6 +1,6 @@
 import CollectionPage from "./CollectionPage";
 import { GET_SKINCARE_BESTSELLERS_PRODUCTS } from "../qraphql/queries";
-import bestsellersImage from "../assets/s.best.jpg";
+import bestsellersImage from "../assets/skin.best.webp";
 
 export default function SkincareBestsellers() {
   return (

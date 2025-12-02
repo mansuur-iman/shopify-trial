@@ -52,7 +52,7 @@ export default function Featured() {
             <Link
               key={index + col.link}
               to={col.link}
-              className="group w-[85%] sm:w-full flex-shrink-0 snap-center"
+              className="group w-[85%] sm:w-full shrink-0 snap-center"
             >
               <div
                 className="
@@ -67,6 +67,8 @@ export default function Featured() {
                 {/* IMAGE */}
                 <img
                   loading="lazy"
+                  width={400}
+                  height={400}
                   src={col.imageUrl}
                   alt={col.title}
                   className="w-full h-full object-cover transition-all duration-700 group-hover:scale-110"

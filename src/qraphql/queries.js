@@ -1,3 +1,5 @@
+
+
 export const GET_ALL_COLLECTIONS = `
 query GetAllCollections {
   collections(first: 18) {
@@ -25,9 +27,7 @@ export const GET_ALL_PRODUCTS = `query GetAllProducts {
       node {
         id
         title
-     
-       
-
+        handle
         images(first: 2) {
           edges {
             node {
@@ -43,6 +43,28 @@ export const GET_ALL_PRODUCTS = `query GetAllProducts {
          
           }
         }
+
+          variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
 
         metafields(
           identifiers: [
@@ -67,8 +89,6 @@ export const GET_PRODUCT = `query GetProductByHandle($handle: String!) {
     productType
     tags
    
-    
-    # Featured image
     featuredImage {
      url(transform: { maxWidth: 400, maxHeight: 400 })
       altText
@@ -94,6 +114,28 @@ export const GET_PRODUCT = `query GetProductByHandle($handle: String!) {
       }
      
     }
+
+      variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
     
   
     metafields(identifiers: [
@@ -159,6 +201,28 @@ export const GET_ALL_FAVORITES = `query GetAllFavorites {
             }
           }
 
+            variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
+
           metafields(
             identifiers: [
               { namespace: "custom", key: "rating" }
@@ -201,6 +265,28 @@ export const GET_ALL_NEW_ARRIVAL = `query GetAllNewArrivals {
                 }
               }
             }
+
+              variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
   
             metafields(
               identifiers: [
@@ -244,6 +330,28 @@ export const GET_ALL_BESTSELLER = `query GetAllBestseller {
                   }
                 }
               }
+
+                variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
     
               metafields(
                 identifiers: [
@@ -276,6 +384,28 @@ export const GET_SKINCARE_PRODUCTS = `
               }
             }
           }
+
+            variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
           priceRange{
             minVariantPrice{
               amount
@@ -311,6 +441,28 @@ export const GET_MAKEUP_PRODUCTS = `
               }
             }
           }
+
+            variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
           priceRange{
             minVariantPrice{
               amount
@@ -345,6 +497,28 @@ export const GET_MASKS_PRODUCTS = `
               node{
                url(transform:{maxWidth:400, maxHeight:400})
               altText}}}
+
+                variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
             priceRange{
               minVariantPrice{
                 amount
@@ -379,6 +553,28 @@ export const GET_CLEANSERS_PRODUCTS = `
               node{
                url(transform:{maxWidth:400, maxHeight:400})
               altText}}}
+
+                variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
             priceRange{
               minVariantPrice{
                 amount
@@ -413,6 +609,28 @@ export const GET_SERUMS_PRODUCTS = `
               node{
                url(transform:{maxWidth:400, maxHeight:400})
               altText}}}
+
+                variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
             priceRange{
               minVariantPrice{
                 amount
@@ -447,6 +665,28 @@ export const GET_MOISTURIZERS_PRODUCTS = `
               node{
                url(transform:{maxWidth:400, maxHeight:400})
               altText}}}
+
+                variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
             priceRange{
               minVariantPrice{
                 amount
@@ -481,6 +721,28 @@ export const GET_TONERS_PRODUCTS = `
               node{
                url(transform:{maxWidth:400, maxHeight:400})
               altText}}}
+
+                variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
             priceRange{
               minVariantPrice{
                 amount
@@ -515,6 +777,28 @@ export const GET_SKINCARE_BESTSELLERS_PRODUCTS = `
               node{
               url(transform:{maxWidth:400, maxHeight:400})
               altText}}}
+
+                variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
             priceRange{
               minVariantPrice{
                 amount
@@ -549,6 +833,28 @@ export const GET_SKINCARE_FAVORITES_PRODUCTS = `
               node{
               url(transform:{maxWidth:400, maxHeight:400})
               altText}}}
+
+                variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
             priceRange{
               minVariantPrice{
                 amount
@@ -583,6 +889,28 @@ export const GET_SKINCARE_NEW_ARRIVALS_PRODUCTS = `
               node{
                url(transform:{maxWidth:400, maxHeight:400})
               altText}}}
+
+                variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
             priceRange{
               minVariantPrice{
                 amount
@@ -617,6 +945,28 @@ export const GET_LIPSTICKS_PRODUCTS = `
               node{
               url(transform:{maxWidth:400, maxHeight:400})
               altText}}}
+
+                variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
             priceRange{
               minVariantPrice{
                 amount
@@ -650,6 +1000,28 @@ export const GET_HIGHLIGHTERS_PRODUCTS = `
               node{
             url(transform:{maxWidth:400, maxHeight:400})
               altText}}}
+
+                variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
             priceRange{
               minVariantPrice{
                 amount
@@ -683,6 +1055,28 @@ export const GET_MASCARAS_PRODUCTS = `
               node{
               url(transform:{maxWidth:400, maxHeight:400})
               altText}}}
+
+                variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
             priceRange{
               minVariantPrice{
                 amount
@@ -717,6 +1111,28 @@ export const GET_MAKEUP_NEW_ARRIVALS_PRODUCTS = `
               node{
              url(transform:{maxWidth:400, maxHeight:400})
               altText}}}
+
+                variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
             priceRange{
               minVariantPrice{
                 amount
@@ -745,12 +1161,33 @@ export const GET_MAKEUP_BESTSELLERS_PRODUCTS = `
             title
             handle
           
-         
               images(first:2){
               edges{
               node{
               url(transform:{maxWidth:400, maxHeight:400})
               altText}}}
+
+                variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
             priceRange{
               minVariantPrice{
                 amount
@@ -769,29 +1206,58 @@ export const GET_MAKEUP_BESTSELLERS_PRODUCTS = `
 `;
 
 export const GET_MAKEUP_FAVORITES_PRODUCTS = `  
-  query GetMasksProducts{
-    collection(handle: "makeup-favorites"){
+  query GetMasksProducts {
+    collection(handle: "makeup-favorites") {
       title
-      products(first:100){
-        edges{
-          node{
-           id
+      products(first: 100) {
+        edges {
+          node {
+            id
             title
             handle
-           
-           
-              images(first:2){
-              edges{
-              node{
-              url(transform:{maxWidth:400, maxHeight:400})
-              altText}}}
-            priceRange{
-              minVariantPrice{
-                amount
-               
+
+            images(first: 2) {
+              edges {
+                node {
+                  url(transform: { maxWidth: 400, maxHeight: 400 })
+                  altText
+                }
               }
             }
-            metafields(identifiers:[ {namespace: "custom", key: "rating"},]){
+
+            variants(first: 10) {
+              edges {
+                node {
+                  id
+                  title
+                  
+                  price {
+                    amount
+                    currencyCode
+                  }
+
+                  compareAtPrice {
+                    amount
+                    currencyCode
+                  }
+
+                  availableForSale
+                }
+              }
+            }
+
+            priceRange {
+              minVariantPrice {
+                amount
+                currencyCode
+              }
+            }
+
+            metafields(
+              identifiers: [
+                { namespace: "custom", key: "rating" }
+              ]
+            ) {
               key
               value
             }
@@ -801,6 +1267,7 @@ export const GET_MAKEUP_FAVORITES_PRODUCTS = `
     }
   }
 `;
+
 
 export const GET_HOME_DATA = `query HomeData {
   page(handle: "home") {
@@ -839,4 +1306,31 @@ export const GET_FEATURED_COLLECTIONS = `query GET_FEATURED_COLLECTIONS {
 
 export const GET_FEATURED_VEDIOS = `
 query GetFeaturedVideos { page(handle: "home") { featuredvedios: metafield(namespace: "custom", key: "featuredvedios") { references(first: 10) { nodes { ... on Video { sources { url } } } } } } }
+`;
+
+export const SEARCH_PRODUCT = `
+query GetSearchProduct($searchItem: String!) {
+  products(first: 100, query: $searchItem) {
+    edges {
+      node {
+        id
+        title
+        handle
+        description
+        images(first: 2) {
+          edges {
+            node {
+           url(transform:{maxWidth:400, maxHeight:400})
+            }
+          }
+        }
+        priceRange {
+          minVariantPrice {
+            amount
+          }
+        }
+      }
+    }
+  }
+}
 `;
